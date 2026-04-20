@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>3D Glassmorphism | 30 Hyper-Animated Buttons</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 10% 20%, #0b1120, #020408);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Poppins', 'Inter', system-ui, sans-serif;
+            padding: 2rem;
+            perspective: 1400px;
+        }
+
+        /* GRID - now 6 columns for 30 buttons (5x6 layout) */
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 1rem;
+            max-width: 1300px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* BASE 3D GLASS STYLE — deep blur, realistic reflections */
+        .glass-btn {
+            all: unset;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0.9rem 0.2rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.6px;
+            color: rgba(255, 255, 255, 0.96);
+            background: rgba(20, 30, 55, 0.28);
+            backdrop-filter: blur(14px);
+            border-radius: 2rem;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-top-color: rgba(255, 255, 255, 0.6);
+            border-bottom-color: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 15px 30px -12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.2);
+            font-family: inherit;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transform: translateZ(0);
+            will-change: transform, filter;
+        }
+
+        /* universal shimmer sweep on hover */
+        .glass-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 80%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+            transition: left 0.4s ease;
+            pointer-events: none;
+        }
+        .glass-btn:hover::after {
+            left: 150%;
+        }
+
+        /* ---------- BUTTONS 1 to 20 (enhanced 3D) ---------- */
+        .btn-1:hover { animation: rotate3dTilt 0.5s ease forwards; box-shadow: 0 25px 35px -12px rgba(0,160,255,0.5); }
+        .btn-2:hover { animation: float3d 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.2) infinite alternate; }
+        .btn-3:hover { animation: spin3dGlow 0.55s ease-out; }
+        .btn-4:hover { animation: depthPulse 0.5s ease-in-out; transform: translateZ(12px) scale(1.03); }
+        .btn-5:hover { animation: rollShake3d 0.4s infinite; }
+        .btn-6:hover { animation: holographicSweep 0.7s ease; box-shadow: 0 0 25px rgba(0,255,255,0.5); }
+        .btn-7:hover { animation: bounceRotateY 0.5s cubic-bezier(0.3, 1.3, 0.4, 1); }
+        .btn-8:hover { animation: morphGlass3d 0.6s forwards; }
+        .btn-9:hover { animation: wobbleExtrude 0.45s ease; }
+        .btn-10:hover { animation: cubicSpiral 0.55s ease-out; }
+        .btn-11:hover { animation: infinity3dPulse 0.8s infinite alternate; }
+        .btn-12:hover { animation: flipCard3d 0.6s forwards; }
+        .btn-13:hover { animation: axisZoom3d 0.5s ease; }
+        .btn-14:hover { animation: liquidMetal 0.55s cubic-bezier(0.34, 1.2, 0.64, 1); }
+        .btn-15:hover { animation: glitch3d 0.35s infinite; }
+        .btn-16:hover { animation: stretchSpring3d 0.5s ease; }
+        .btn-17:hover { animation: riseFromScreen 0.45s forwards; }
+        .btn-18:hover { animation: shimmerTunnel 0.7s linear infinite; }
+        .btn-19:hover { animation: explosive3d 0.5s cubic-bezier(0.2, 1.4, 0.5, 1); }
+        .btn-20:hover { animation: orbitalRing 0.7s infinite alternate; }
+
+        /* ========== 10 NEW 3D ANIMATED BUTTONS (21-30) ========== */
+        /* 21 — 3D Mirror Flip + Scale */
+        .btn-21 {
+            background: rgba(255, 100, 150, 0.22);
+        }
+        .btn-21:hover {
+            animation: mirrorFlip3d 0.55s ease-out;
+        }
+
+        /* 22 — Hyperspace Tunnel */
+        .btn-22 {
+            background: rgba(80, 220, 100, 0.22);
+        }
+        .btn-22:hover {
+            animation: hyperspaceTunnel 0.6s cubic-bezier(0.2, 1.2, 0.4, 1);
+        }
+
+        /* 23 — 3D Pendulum Swing */
+        .btn-23 {
+            background: rgba(200, 120, 255, 0.22);
+        }
+        .btn-23:hover {
+            animation: pendulumSwing 0.65s ease-in-out;
+        }
+
+        /* 24 — Glass Shatter Illusion */
+        .btn-24 {
+            background: rgba(255, 180, 60, 0.22);
+        }
+        .btn-24:hover {
+            animation: shatterGlass 0.5s forwards;
+        }
+
+        /* 25 — 3D Twirl + Blur */
+        .btn-25 {
+            background: rgba(60, 200, 210, 0.22);
+        }
+        .btn-25:hover {
+            animation: twirlBlur3d 0.5s ease;
+        }
+
+        /* 26 — Elastic 3D Stretch */
+        .btn-26 {
+            background: rgba(220, 90, 180, 0.22);
+        }
+        .btn-26:hover {
+            animation: elasticStretch3d 0.55s cubic-bezier(0.34, 1.3, 0.55, 1);
+        }
+
+        /* 27 — 3D Radial Shockwave */
+        .btn-27 {
+            background: rgba(70, 150, 250, 0.22);
+        }
+        .btn-27:hover {
+            animation: radialShockwave 0.6s ease-out;
+        }
+
+        /* 28 — Gyro Precession */
+        .btn-28 {
+            background: rgba(255, 140, 80, 0.22);
+        }
+        .btn-28:hover {
+            animation: gyroPrecession 0.7s infinite alternate;
+        }
+
+        /* 29 — Holographic Projection */
+        .btn-29 {
+            background: rgba(130, 200, 250, 0.2);
+        }
+        .btn-29:hover {
+            animation: hologramProject 0.55s forwards;
+        }
+
+        /* 30 — 3D Jump & Catch */
+        .btn-30 {
+            background: rgba(180, 100, 220, 0.22);
+        }
+        .btn-30:hover {
+            animation: jumpCatch3d 0.5s cubic-bezier(0.2, 1.2, 0.4, 1);
+        }
+
+        /* ---------- KEYFRAMES (original 20) ---------- */
+        @keyframes rotate3dTilt {
+            0% { transform: perspective(500px) rotateX(0deg) rotateY(0deg);}
+            50% { transform: perspective(500px) rotateX(8deg) rotateY(12deg); background: rgba(100,170,255,0.45);}
+            100% { transform: perspective(500px) rotateX(0deg) rotateY(0deg);}
+        }
+        @keyframes float3d {
+            0% { transform: translateY(0px) translateZ(0px);}
+            100% { transform: translateY(-12px) translateZ(18px) rotateX(4deg); background: rgba(200,120,240,0.45);}
+        }
+        @keyframes spin3dGlow {
+            0% { transform: rotateY(0deg) scale(1);}
+            50% { transform: rotateY(180deg) scale(1.08); background: rgba(70,230,190,0.5);}
+            100% { transform: rotateY(360deg) scale(1);}
+        }
+        @keyframes depthPulse {
+            0% { transform: translateZ(0px);}
+            50% { transform: translateZ(18px) scale(1.05); background: rgba(255,190,80,0.45);}
+            100% { transform: translateZ(0px);}
+        }
+        @keyframes rollShake3d {
+            0% { transform: translateX(0) rotateZ(0deg);}
+            25% { transform: translateX(-3px) rotateZ(3deg) rotateX(5deg);}
+            75% { transform: translateX(3px) rotateZ(-3deg) rotateX(-5deg);}
+            100% { transform: translateX(0) rotateZ(0deg);}
+        }
+        @keyframes holographicSweep {
+            0% { background-position: -200% 0; background: linear-gradient(115deg, rgba(100,200,255,0.1), rgba(0,255,255,0.3), rgba(100,200,255,0.1)); background-size: 200% 100%;}
+            100% { background-position: 200% 0;}
+        }
+        @keyframes bounceRotateY {
+            0% { transform: perspective(400px) rotateY(0deg) translateY(0px);}
+            40% { transform: perspective(400px) rotateY(18deg) translateY(-8px);}
+            100% { transform: perspective(400px) rotateY(0deg) translateY(0px);}
+        }
+        @keyframes morphGlass3d {
+            0% { backdrop-filter: blur(12px); border-radius: 2rem;}
+            50% { backdrop-filter: blur(4px); border-radius: 3rem 1rem 3rem 1rem; transform: scale(1.07) rotateX(6deg);}
+            100% { backdrop-filter: blur(14px); border-radius: 2rem;}
+        }
+        @keyframes wobbleExtrude {
+            0% { transform: translateZ(0) skew(0deg,0deg);}
+            30% { transform: translateZ(15px) skew(3deg,2deg);}
+            100% { transform: translateZ(0) skew(0deg,0deg);}
+        }
+        @keyframes cubicSpiral {
+            0% { transform: rotate(0deg) scale(1);}
+            50% { transform: rotate(12deg) scale(1.1) translateZ(20px); background: rgba(250,110,190,0.5); border-radius: 50% 20% 50% 20%;}
+            100% { transform: rotate(0deg) scale(1);}
+        }
+        @keyframes infinity3dPulse {
+            0% { transform: translateZ(0) scale(1);}
+            100% { transform: translateZ(14px) scale(1.06); background: rgba(100,250,160,0.45); box-shadow: 0 0 22px rgba(80,255,140,0.8);}
+        }
+        @keyframes flipCard3d {
+            0% { transform: perspective(600px) rotateY(0deg);}
+            50% { transform: perspective(600px) rotateY(90deg); background: rgba(200,160,255,0.6);}
+            100% { transform: perspective(600px) rotateY(0deg);}
+        }
+        @keyframes axisZoom3d {
+            0% { transform: scale(1) rotateX(0deg);}
+            40% { transform: scale(1.12) rotateX(14deg); background: rgba(255,140,210,0.55);}
+            100% { transform: scale(1) rotateX(0deg);}
+        }
+        @keyframes liquidMetal {
+            0% { transform: skew(0deg,0deg);}
+            30% { transform: skew(4deg,2deg) translateZ(12px); background: rgba(110,120,255,0.55);}
+            100% { transform: skew(0deg,0deg);}
+        }
+        @keyframes glitch3d {
+            0% { transform: translate(0) skew(0deg);}
+            25% { transform: translate(-2px,1px) skew(2deg); background: rgba(0,220,200,0.5);}
+            50% { transform: translate(2px,-1px) skew(-2deg); background: rgba(0,230,210,0.7);}
+            100% { transform: translate(0) skew(0deg);}
+        }
+        @keyframes stretchSpring3d {
+            0% { transform: scale3d(1,1,1);}
+            40% { transform: scale3d(1.1,0.92,1.2); background: rgba(255,190,70,0.5);}
+            100% { transform: scale3d(1,1,1);}
+        }
+        @keyframes riseFromScreen {
+            0% { transform: translateZ(0px);}
+            100% { transform: translateZ(35px); background: rgba(180,100,255,0.55); box-shadow: 0 35px 45px -8px rgba(140,0,255,0.6);}
+        }
+        @keyframes shimmerTunnel {
+            0% { background: radial-gradient(circle at 20% 30%, rgba(70,150,250,0.2), rgba(40,80,180,0.3));}
+            50% { background: radial-gradient(circle at 80% 70%, rgba(150,200,255,0.5), rgba(0,100,220,0.4)); transform: scale(1.05) rotate(2deg);}
+            100% { background: radial-gradient(circle at 20% 30%, rgba(70,150,250,0.2), rgba(40,80,180,0.3));}
+        }
+        @keyframes explosive3d {
+            0% { transform: scale(1);}
+            40% { transform: scale(1.18) rotate(8deg) translateZ(20px); background: rgba(255,120,70,0.7);}
+            100% { transform: scale(1);}
+        }
+        @keyframes orbitalRing {
+            0% { box-shadow: 0 0 0 0 rgba(0,200,255,0); transform: translateZ(0px);}
+            50% { box-shadow: 0 0 0 8px rgba(0,200,255,0.3), inset 0 0 12px rgba(255,255,200,0.6); transform: translateZ(12px) rotate(4deg); background: rgba(100,210,255,0.45);}
+            100% { box-shadow: 0 0 0 0 rgba(0,200,255,0); transform: translateZ(0px);}
+        }
+
+        /* ========== NEW KEYFRAMES (10 extra) ========== */
+        @keyframes mirrorFlip3d {
+            0% { transform: perspective(500px) rotateX(0deg) scale(1);}
+            50% { transform: perspective(500px) rotateX(180deg) scale(1.1); background: rgba(255,120,170,0.6); backdrop-filter: blur(6px);}
+            100% { transform: perspective(500px) rotateX(360deg) scale(1);}
+        }
+
+        @keyframes hyperspaceTunnel {
+            0% { transform: scale(1) rotate(0deg); filter: blur(0px);}
+            30% { transform: scale(1.2) rotate(8deg) translateZ(25px); background: rgba(100,240,120,0.6); filter: blur(1px);}
+            100% { transform: scale(1) rotate(0deg); filter: blur(0px);}
+        }
+
+        @keyframes pendulumSwing {
+            0% { transform: rotateZ(0deg) translateX(0px);}
+            25% { transform: rotateZ(8deg) translateX(5px); background: rgba(210,140,255,0.55);}
+            75% { transform: rotateZ(-8deg) translateX(-5px);}
+            100% { transform: rotateZ(0deg) translateX(0px);}
+        }
+
+        @keyframes shatterGlass {
+            0% { transform: scale(1); opacity: 1; backdrop-filter: blur(12px);}
+            20% { transform: scale(1.05) rotate(2deg); background: rgba(255,190,80,0.5);}
+            60% { transform: scale(0.96) rotate(-3deg) translateX(-4px); background: rgba(255,160,40,0.45);}
+            100% { transform: scale(1); backdrop-filter: blur(14px);}
+        }
+
+        @keyframes twirlBlur3d {
+            0% { transform: rotateY(0deg) blur(0px);}
+            50% { transform: rotateY(25deg) scale(1.08) blur(0.8px); background: rgba(80,220,230,0.55);}
+            100% { transform: rotateY(0deg) blur(0px);}
+        }
+
+        @keyframes elasticStretch3d {
+            0% { transform: scale3d(1,1,1);}
+            35% { transform: scale3d(1.15, 0.85, 1.3); background: rgba(230,100,190,0.6);}
+            70% { transform: scale3d(0.95, 1.05, 1);}
+            100% { transform: scale3d(1,1,1);}
+        }
+
+        @keyframes radialShockwave {
+            0% { box-shadow: 0 0 0 0 rgba(80,160,255,0.7); transform: scale(1);}
+            50% { box-shadow: 0 0 0 18px rgba(80,160,255,0); transform: scale(1.07); background: rgba(90,170,255,0.5);}
+            100% { box-shadow: 0 0 0 0 rgba(80,160,255,0); transform: scale(1);}
+        }
+
+        @keyframes gyroPrecession {
+            0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);}
+            25% { transform: rotateX(6deg) rotateY(12deg) rotateZ(4deg); background: rgba(255,160,100,0.5);}
+            75% { transform: rotateX(-4deg) rotateY(-8deg) rotateZ(-2deg);}
+            100% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);}
+        }
+
+        @keyframes hologramProject {
+            0% { transform: translateZ(0px); opacity: 0.9; text-shadow: 0 0 0px cyan;}
+            50% { transform: translateZ(28px) scale(1.09); background: rgba(100,200,250,0.6); text-shadow: 0 0 8px cyan; letter-spacing: 2px;}
+            100% { transform: translateZ(0px); text-shadow: 0 0 0px;}
+        }
+
+        @keyframes jumpCatch3d {
+            0% { transform: translateY(0px) scale(1);}
+            40% { transform: translateY(-15px) scale(1.08) rotateX(10deg); background: rgba(190,120,240,0.6);}
+            80% { transform: translateY(4px) scale(0.98);}
+            100% { transform: translateY(0px) scale(1);}
+        }
+
+        /* active click effect */
+        .glass-btn:active {
+            transform: scale(0.94) translateZ(-5px);
+            transition: transform 0.07s linear;
+        }
+
+        /* responsive: 6 columns -> adjusts for smaller screens */
+        @media (max-width: 1000px) {
+            .button-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 1rem;
+            }
+            .glass-btn {
+                font-size: 0.75rem;
+                padding: 0.85rem 0.2rem;
+            }
+        }
+        @media (max-width: 680px) {
+            .button-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        @media (max-width: 480px) {
+            .button-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="button-grid">
+    <!-- first 20 buttons -->
+    <button class="glass-btn btn-1">🌀 3D Tilt</button>
+    <button class="glass-btn btn-2">🎈 FloatZ</button>
+    <button class="glass-btn btn-3">🔄 3D Spin</button>
+    <button class="glass-btn btn-4">📐 DepthPulse</button>
+    <button class="glass-btn btn-5">🤯 RollShake</button>
+    <button class="glass-btn btn-6">✨ Hologram</button>
+    <button class="glass-btn btn-7">🎢 BounceY</button>
+    <button class="glass-btn btn-8">🧬 MorphGlass</button>
+    <button class="glass-btn btn-9">💢 Wobble3D</button>
+    <button class="glass-btn btn-10">🌀 CubicSpiral</button>
+    <button class="glass-btn btn-11">♾️ InfinityPulse</button>
+    <button class="glass-btn btn-12">🃏 3D Flip</button>
+    <button class="glass-btn btn-13">🎯 AxisZoom</button>
+    <button class="glass-btn btn-14">💧 LiquidMetal</button>
+    <button class="glass-btn btn-15">⚡ Glitch3D</button>
+    <button class="glass-btn btn-16">🔆 Spring3D</button>
+    <button class="glass-btn btn-17">🚀 RiseScreen</button>
+    <button class="glass-btn btn-18">🌈 ShimmerTun</button>
+    <button class="glass-btn btn-19">💥 Explosive</button>
+    <button class="glass-btn btn-20">🪐 OrbitalRing</button>
+    
+    <!-- 10 NEW BUTTONS (21 - 30) more animated + 3D -->
+    <button class="glass-btn btn-21">🪞 MirrorFlip</button>
+    <button class="glass-btn btn-22">🌌 Hyperspace</button>
+    <button class="glass-btn btn-23">⏳ Pendulum</button>
+    <button class="glass-btn btn-24">💔 Shatter</button>
+    <button class="glass-btn btn-25">🌀 TwirlBlur</button>
+    <button class="glass-btn btn-26">⚡ Elastic3D</button>
+    <button class="glass-btn btn-27">📡 Shockwave</button>
+    <button class="glass-btn btn-28">🎡 GyroSpin</button>
+    <button class="glass-btn btn-29">📽️ HoloProj</button>
+    <button class="glass-btn btn-30">🐰 JumpCatch</button>
+</div>
+</body>
+</html>
